@@ -1,0 +1,147 @@
+produtos = []
+opcao = ""
+
+while opcao != "9":
+
+    print("\n==============================")
+    print(" SISTEMA DE ESTOQUE MARMORARIA")
+    print("==============================")
+    print("1 - Cadastrar produto")
+    print("2 - Entrada de estoque")
+    print("3 - Saída de estoque")
+    print("4 - Pesquisar produto")
+    print("5 - Listar produtos")
+    print("6 - Relatórios")
+    print("7 - Salvar dados")
+    print("8 - Configurações")
+    print("9 - Sair")
+
+    opcao = input("Escolha uma opção: ")
+
+    # Cadastrar produto
+    if opcao == "1":
+
+        nome = input("Nome do produto: ")
+        quantidade = int(input("Quantidade: "))
+
+        produto = [nome, quantidade]
+
+        produtos.append(produto)
+
+        print("Produto cadastrado com sucesso!")
+
+
+    # Entrada de estoque
+    elif opcao == "2":
+
+        nome = input("Produto que recebeu entrada: ")
+
+        encontrado = False
+
+        for produto in produtos:
+            if produto[0] == nome:
+                quantidade = int(input("Quantidade adicionada: "))
+                produto[1] += quantidade
+                encontrado = True
+
+        if encontrado:
+            print("Entrada realizada!")
+        else:
+            print("Produto não encontrado!")
+
+
+    # Saída de estoque
+    elif opcao == "3":
+
+        nome = input("Produto que saiu: ")
+
+        encontrado = False
+
+        for produto in produtos:
+            if produto[0] == nome:
+                quantidade = int(input("Quantidade retirada: "))
+
+                produto[1] -= quantidade
+
+                encontrado = True
+
+        if encontrado:
+            print("Saída realizada!")
+        else:
+            print("Produto não encontrado!")
+
+
+    # Pesquisar produto
+    elif opcao == "4":
+
+        nome = input("Digite o produto: ")
+
+        encontrado = False
+
+        for produto in produtos:
+            if produto[0] == nome:
+                print("Produto:", produto[0])
+                print("Quantidade:", produto[1])
+                encontrado = True
+
+        if encontrado == False:
+            print("Produto não encontrado!")
+
+
+    # Listar produtos
+    elif opcao == "5":
+
+        print("\n===== PRODUTOS =====")
+
+        for produto in produtos:
+            print("Produto:", produto[0])
+            print("Quantidade:", produto[1])
+            print("----------------")
+
+
+    # Relatórios
+    elif opcao == "6":
+
+        print("\n===== RELATÓRIOS =====")
+
+        total_produtos = len(produtos)
+
+        quantidade_total = 0
+
+        for produto in produtos:
+            quantidade_total += produto[1]
+
+        print("Total de produtos:", total_produtos)
+        print("Quantidade total em estoque:", quantidade_total)
+
+
+    # Salvar dados
+    elif opcao == "7":
+
+        arquivo = open("estoque.txt", "w")
+
+        for produto in produtos:
+            arquivo.write(produto[0] + ";" + str(produto[1]) + "\n")
+
+        arquivo.close()
+
+        print("Dados salvos com sucesso!")
+
+
+    # Configurações
+    elif opcao == "8":
+
+        print("\n===== CONFIGURAÇÕES =====")
+        print("Sistema: Controle de Estoque Marmoraria")
+        print("Versão: 1.0")
+        print("Produtos cadastrados:", len(produtos))
+
+
+    # Sair
+    elif opcao == "9":
+
+        print("Encerrando sistema...")
+
+
+    else:
+        print("Opção inválida!")
